@@ -79,3 +79,18 @@ def test_parent_agent_emergency():
     assert res["is_emergency"] is True
     assert res["final_response"] == EMERGENCY_WARNING
 
+
+def test_prescription_analyzer_empty_and_sample():
+    from src.vision_analyzer import analyze_prescription_image
+
+    empty_res = analyze_prescription_image(b"")
+    assert "No image data" in empty_res["summary"]
+    assert empty_res["disclaimer"] == MEDICAL_DISCLAIMER
+
+    sample_path = Path("images/sample_prescription.png")
+    if sample_path.exists():
+        res = analyze_prescription_image(sample_path.read_bytes(), mime_type="image/png")
+        assert res["summary"]
+        assert res["disclaimer"] == MEDICAL_DISCLAIMER
+
+
