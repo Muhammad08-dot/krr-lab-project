@@ -1,0 +1,81 @@
+[
+  {
+    "doc_id": "who-dengue",
+    "title": "WHO Fact Sheet: Dengue and Severe Dengue",
+    "source_url": "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue",
+    "content": "Dengue is a viral infection transmitted to humans through the bite of infected Aedes mosquitoes, primarily Aedes aegypti. About half of the world's population is now at risk of dengue with an estimated 100 to 400 million infections occurring each year. Most people with dengue have mild or no symptoms and will get better in 1 to 2 weeks. When symptoms occur, they usually begin 4 to 10 days after infection and include high fever, severe headache, pain behind the eyes, muscle and joint pains, nausea, vomiting, swollen glands, and rash. Prevention and control of dengue depend on vector control: eliminating mosquito breeding sites by covering and cleaning water storage containers, using mosquito repellents, wearing long-sleeved clothing, and using window screens or bed nets."
+  },
+  {
+    "doc_id": "who-malaria",
+    "title": "WHO Fact Sheet: Malaria",
+    "source_url": "https://www.who.int/news-room/fact-sheets/detail/malaria",
+    "content": "Malaria is a life-threatening disease spread to humans by some types of mosquitoes, mostly found in tropical countries. According to the World Malaria Report, there were an estimated 249 million malaria cases and 608,000 malaria deaths globally in 2022. Symptoms include fever, chills, headache, body aches, sweating, and fatigue. Young children under 5 years of age, pregnant women, and travelers from non-endemic areas are at higher risk of severe disease. WHO recommends vector control with insecticide-treated bed nets and indoor residual spraying, as well as preventive chemotherapy and malaria vaccines for children in endemic regions."
+  },
+  {
+    "doc_id": "who-tuberculosis",
+    "title": "WHO Fact Sheet: Tuberculosis (TB)",
+    "source_url": "https://www.who.int/news-room/fact-sheets/detail/tuberculosis",
+    "content": "Tuberculosis (TB) is an infectious disease caused by bacteria (Mycobacterium tuberculosis) that most often affects the lungs. Globally, an estimated 10.8 million people fell ill with TB in 2023. Common symptoms of active lung TB include persistent cough, chest pain, weakness, weight loss, fever, and night sweats. TB is spread through the air when people with lung TB cough, sneeze, or spit. Prevention includes BCG vaccination for infants, early detection and complete antibiotic treatment, good indoor ventilation, cough etiquette, and hand hygiene. People living with HIV and immunocompromised individuals are at much higher risk of developing active TB."
+  },
+  {
+    "doc_id": "who-influenza",
+    "title": "WHO Fact Sheet: Influenza (Seasonal)",
+    "source_url": "https://www.who.int/news-room/fact-sheets/detail/influenza-(seasonal)",
+    "content": "Seasonal influenza is an acute respiratory infection caused by influenza viruses which circulate in all parts of the world. Globally, there are an estimated 1 billion cases of seasonal influenza annually, including 3 to 5 million cases of severe illness. Symptoms include acute onset of fever, cough (usually dry), headache, muscle and joint pain, severe malaise, sore throat, and a runny nose. Annual vaccination is the most effective way to prevent influenza, especially for older adults, young children, pregnant women, and people with chronic medical conditions. Regular hand washing and covering the mouth and nose when coughing or sneezing also reduce transmission."
+  },
+  {
+    "doc_id": "who-covid19",
+    "title": "WHO Fact Sheet: Coronavirus Disease (COVID-19)",
+    "source_url": "https://www.who.int/news-room/fact-sheets/detail/coronavirus-disease-(covid-19)",
+    "content": "COVID-19 is an infectious disease caused by the SARS-CoV-2 virus. Most people infected with the virus experience mild to moderate respiratory illness and recover without requiring special treatment. Common symptoms include fever, cough, tiredness, loss of taste or smell, sore throat, headache, and body aches. Older people and those with underlying medical conditions like cardiovascular disease, diabetes, chronic respiratory disease, or cancer are more likely to develop serious illness. WHO recommends staying up to date with vaccination, practicing hand hygiene, improving indoor ventilation, and wearing a mask in crowded or poorly ventilated spaces."
+  },
+  {
+    "doc_id": "who-cholera",
+    "title": "WHO Fact Sheet: Cholera",
+    "source_url": "https://www.who.int/news-room/fact-sheets/detail/cholera",
+    "content": "Cholera is an acute diarrhoeal infection caused by ingestion of food or water contaminated with the bacterium Vibrio cholerae. Researchers estimate that each year there are 1.3 to 4.0 million cases of cholera and 21,000 to 143,000 deaths worldwide. Symptoms include acute watery diarrhea, vomiting, and severe dehydration. Safe drinking water, basic sanitation, hand washing with soap, safe food preparation, and oral cholera vaccines are key to preventing cholera."
+  },
+  {
+    "doc_id": "who-measles",
+    "title": "WHO Fact Sheet: Measles",
+    "source_url": "https://www.who.int/news-room/fact-sheets/detail/measles",
+    "content": "Measles is a highly contagious, serious airborne disease caused by a virus that can lead to severe complications and death. Symptoms usually appear 10 to 14 days after exposure and include high fever, cough, runny nose, red and watery eyes, and a characteristic skin rash. Unvaccinated young children and pregnant women are at highest risk of severe measles complications. Routine measles vaccination (MMR) for children combined with mass immunization campaigns is the key public health strategy to prevent measles."
+  },
+  {
+    "doc_id": "who-hepatitis-b",
+    "title": "WHO Fact Sheet: Hepatitis B",
+    "source_url": "https://www.who.int/news-room/fact-sheets/detail/hepatitis-b",
+    "content": "Hepatitis B is a viral infection that attacks the liver and can cause both acute and chronic disease. WHO estimates that 254 million people were living with chronic hepatitis B infection in 2022. Symptoms of acute infection can include yellowing of the skin and eyes (jaundice), dark urine, extreme fatigue, nausea, vomiting, and abdominal pain. Hepatitis B can be prevented by vaccines that are safe, available, and effective, alongside blood safety screening and sterile medical practices."
+  },
+  {
+    "doc_id": "who-diabetes",
+    "title": "WHO Fact Sheet: Diabetes",
+    "source_url": "https://www.who.int/news-room/fact-sheets/detail/diabetes",
+    "content": "Diabetes is a chronic, metabolic disease characterized by elevated levels of blood glucose. About 830 million people worldwide have diabetes, the majority living in low- and middle-income countries. Symptoms include feeling very thirsty, needing to urinate more often than usual, blurred vision, tiredness, and losing weight unintentionally. Simple lifestyle measures have been shown to be effective in preventing or delaying the onset of type 2 diabetes: achieving and maintaining a healthy body weight, being physically active, eating a healthy diet, and avoiding tobacco use."
+  },
+  {
+    "doc_id": "who-hypertension",
+    "title": "WHO Fact Sheet: Hypertension",
+    "source_url": "https://www.who.int/news-room/fact-sheets/detail/hypertension",
+    "content": "Hypertension (high blood pressure) is a major cause of premature death worldwide, affecting an estimated 1.28 billion adults aged 30 to 79 years. Most people with hypertension do not feel any symptoms, though very high blood pressure can cause headaches, blurred vision, dizziness, or nosebleeds. Lifestyle changes such as eating a healthy diet, reducing salt intake, being physically active, maintaining a healthy weight, limiting alcohol, and avoiding tobacco can help lower blood pressure."
+  },
+  {
+    "doc_id": "who-asthma",
+    "title": "WHO Fact Sheet: Asthma",
+    "source_url": "https://www.who.int/news-room/fact-sheets/detail/asthma",
+    "content": "Asthma is a major noncommunicable disease affecting both children and adults, and is the most common chronic disease among children. In 2019, asthma affected an estimated 262 million people. Symptoms include wheezing, shortness of breath, chest tightness, and coughing. Avoiding tobacco smoke, reducing exposure to air pollution and allergens, and adhering to prescribed inhaled medications help control asthma."
+  },
+  {
+    "doc_id": "who-rabies",
+    "title": "WHO Fact Sheet: Rabies",
+    "source_url": "https://www.who.int/news-room/fact-sheets/detail/rabies",
+    "content": "Rabies is a vaccine-preventable, zoonotic, viral disease affecting the central nervous system. Dogs are the main source of human rabies deaths, contributing up to 99% of all rabies transmissions to humans. Initial symptoms include fever, pain, and unusual tingling or burning sensation at the wound site. Eliminating rabies is feasible through vaccination of dogs, immediate thorough washing of bite wounds with soap and water, and timely post-exposure prophylaxis."
+  },
+  {
+    "doc_id": "who-hand-hygiene",
+    "title": "WHO Infection Prevention and Control: Hand Hygiene",
+    "source_url": "https://www.who.int/campaigns/world-hand-hygiene-day",
+    "content": "Hand hygiene is one of the most effective actions to reduce the spread of pathogens and prevent infectious diseases, including respiratory and diarrhoeal illnesses. WHO recommends washing hands regularly with soap and water for at least 20 seconds or using an alcohol-based hand rub, especially before eating, after using the toilet, after coughing or sneezing, and in healthcare settings."
+  }
+]
+
