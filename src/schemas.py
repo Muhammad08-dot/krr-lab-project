@@ -56,6 +56,60 @@ class ReportSection(BaseModel):
     citations: List[str] = Field(default_factory=list)
 
 
+class MedicineItem(BaseModel):
+    name: str = ""
+    strength: str = ""
+    form: str = ""
+    dose: str = ""
+    frequency_raw: str = ""
+    timing_raw: str = ""
+    duration: str = ""
+    instructions: str = ""
+    confidence: str = "low"
+    unclear_fields: List[str] = Field(default_factory=list)
+
+
+class PrescriptionAnalysis(BaseModel):
+    diseases: List[str] = Field(default_factory=list)
+    symptoms: List[str] = Field(default_factory=list)
+    medicines: List[MedicineItem] = Field(default_factory=list)
+    confidence: str = "low"
+    unclear_fields: List[str] = Field(default_factory=list)
+    suggested_topic: str = ""
+    summary: str = ""
+    disclaimer: str = ""
+
+
+class MedicineOverviewItem(BaseModel):
+    name: str
+    generic_name: str = ""
+    drug_class: str = ""
+    general_use: str = ""
+    precautions: str = ""
+    source_name: str = ""
+    source_url: str = ""
+    found: bool = False
+    note: str = "Take only as prescribed by your doctor."
+
+
+class ScheduleRow(BaseModel):
+    medicine: str
+    strength: str = ""
+    how_much: str = ""
+    when: str = ""
+    before_after_meal: str = ""
+    duration: str = ""
+    instructions: str = ""
+
+
+class MedicineSchedule(BaseModel):
+    rows: List[ScheduleRow] = Field(default_factory=list)
+    timeline: Dict[str, List[str]] = Field(
+        default_factory=lambda: {"Morning": [], "Afternoon": [], "Evening": [], "Night": [], "As Needed / Other": []}
+    )
+    unmapped_notes: List[str] = Field(default_factory=list)
+
+
 class ReportDraft(BaseModel):
     title: str
     topic: str
@@ -64,6 +118,8 @@ class ReportDraft(BaseModel):
     reasoning_trace: List[RuleTraceItem] = Field(default_factory=list)
     references: List[str] = Field(default_factory=list)
     missing_source_sections: List[str] = Field(default_factory=list)
+    is_prescription_report: bool = False
+    medicine_schedule: Optional[MedicineSchedule] = None
 
 
 class AgentLogEntry(BaseModel):

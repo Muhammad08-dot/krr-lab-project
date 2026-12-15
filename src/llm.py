@@ -1,6 +1,7 @@
 from typing import Optional
 from src.config import (
     GEMINI_API_KEY,
+    GEMINI_API_KEYS,
     GEMINI_MODEL,
     LLM_PROVIDER,
     OPENAI_API_KEY,
@@ -28,18 +29,21 @@ def synthesize_text(prompt: str, fallback: str) -> str:
         except Exception:
             return fallback
 
-    if LLM_PROVIDER == "gemini" and GEMINI_API_KEY:
-        try:
-            from google import genai
+    if LLM_PROVIDER == "gemini" and GEMINI_API_KEYS:
+        from google import genai
 
-            client = genai.Client(api_key=GEMINI_API_KEY)
-            resp = client.models.generate_content(
-                model=GEMINI_MODEL,
-                contents=prompt,
-            )
-            return resp.text or fallback
-        except Exception:
-            return fallback
+        for key in GEMINI_API_KEYS:
+            try:
+                client = genai.Client(api_key=key)
+                resp = client.models.generate_content(
+                    model=GEMINI_MODEL,
+                    contents=prompt,
+                )
+                if resp.text:
+                    return resp.text
+            except Exception:
+                continue
+        return fallback
 
     return fallback
 
