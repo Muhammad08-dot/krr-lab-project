@@ -1,16 +1,56 @@
 from pathlib import Path
-from typing import List
+from typing import List, Optional
 from src.config import CREWAI_ENABLED
 from src.export.exporters import export_report
 from src.llm import synthesize_text
+from src.progress import ProgressTracker
 from src.safety import MEDICAL_DISCLAIMER
-from src.schemas import OutputFormat, ReportDraft, ReportSection, ResearchOutput
+from src.schedule import SCHEDULE_DISCLAIMER
+from src.schemas import (
+    MedicineOverviewItem,
+    MedicineSchedule,
+    OutputFormat,
+    ReportDraft,
+    ReportSection,
+    ResearchOutput,
+)
 
 try:
     from crewai import Agent as CrewAgent
     _CREWAI_AVAILABLE = True
 except Exception:
     _CREWAI_AVAILABLE = False
+
+
+def format_schedule_text(schedule: MedicineSchedule) -> str:
+    """Format MedicineSchedule deterministically as a table + day-timeline + disclaimer."""
+    if not schedule.rows:
+        return (
+            "No medicines were listed on the confirmed prescription.\n\n"
+            f"{SCHEDULE_DISCLAIMER}"
+        )
+
+    lines = [
+        "| Medicine | Strength | How much | When | Before/after meal | Duration |",
+        "| :--- | :--- | :--- | :--- | :--- | :--- |",
+    ]
+    for r in schedule.rows:
+        lines.append(
+            f"| {r.medicine} | {r.strength or '-'} | {r.how_much} | {r.when} | {r.before_after_meal} | {r.duration} |"
+        )
+
+    lines.append("")
+    lines.append("Day Timeline:")
+    for slot in ["Morning", "Afternoon", "Evening", "Night", "As Needed / Other"]:
+        items = schedule.timeline.get(slot, [])
+        if items:
+            lines.append(f"• {slot}: " + "; ".join(items))
+        else:
+            lines.append(f"• {slot}: None")
+
+    lines.append("")
+    lines.append(SCHEDULE_DISCLAIMER)
+    return "\n".join(lines)
 
 
 class ReportAgent:
@@ -30,7 +70,15 @@ class ReportAgent:
         )
         return f"=== WHO RAG PASSAGES ===\n{passages_text}\n\n=== KRR KNOWLEDGE GRAPH ===\n{krr_text}"
 
-    def draft(self, topic: str, research: ResearchOutput) -> ReportDraft:
+    def draft(
+        self,
+        topic: str,
+        research: ResearchOutput,
+        tracker: Optional[ProgressTracker] = None,
+        medicine_overviews: Optional[List[MedicineOverviewItem]] = None,
+        medicine_schedule: Optional[MedicineSchedule] = None,
+        is_prescription_report: bool = False,
+    ) -> ReportDraft:
         if CREWAI_ENABLED and _CREWAI_AVAILABLE:
             try:
                 _writer = CrewAgent(
@@ -131,14 +179,65 @@ class ReportAgent:
                 )
             )
 
+        if is_prescription_report:
+            # 5. Your medicines: overview
+            ov_lines: List[str] = []
+            ov_cites: List[str] = []
+            if medicine_overviews:
+                for ov in medicine_overviews:
+                    if ov.found:
+                        ov_lines.append(
+                            f"• {ov.name} ({ov.generic_name} — {ov.drug_class}): "
+                            f"{ov.general_use} Precautions: {ov.precautions} "
+                            f"Source: {ov.source_name}. {ov.note}"
+                        )
+                        if ov.source_url and ov.source_url not in ov_cites:
+                            ov_cites.append(ov.source_url)
+                    else:
+                        ov_lines.append(f"• {ov.name}: {ov.general_use} {ov.note}")
+            else:
+                ov_lines.append("No medicines were listed on the confirmed prescription.")
+            sections.append(
+                ReportSection(
+                    heading="Your medicines: overview",
+                    body="\n".join(ov_lines),
+                    citations=ov_cites or citations[:1],
+                )
+            )
+
+            # 6. Doctor's schedule (verbatim, NOT rewritten by LLM)
+            sched_body = (
+                format_schedule_text(medicine_schedule)
+                if medicine_schedule is not None
+                else f"No schedule available.\n\n{SCHEDULE_DISCLAIMER}"
+            )
+            sections.append(
+                ReportSection(
+                    heading="Doctor's schedule (as written on your prescription)",
+                    body=sched_body,
+                    citations=[],
+                )
+            )
+
+        if tracker is not None:
+            tracker.update(
+                "report_draft",
+                "Report Agent",
+                "active",
+                f"Drafted {len(sections)} WHO-grounded sections",
+                loop_count=tracker.redraft_count,
+            )
+
         return ReportDraft(
-            title=f"WHO-Grounded Health Awareness Report: {topic.title()}",
+            title=f"Carely — WHO-Grounded Health Awareness Report: {topic.title()}",
             topic=topic,
             disclaimer=MEDICAL_DISCLAIMER,
             sections=sections,
             reasoning_trace=inf.reasoning_trace,
             references=citations,
             missing_source_sections=missing_source_sections,
+            is_prescription_report=is_prescription_report,
+            medicine_schedule=medicine_schedule,
         )
 
     def export(self, draft: ReportDraft, fmt: OutputFormat, output_path: Path) -> Path:

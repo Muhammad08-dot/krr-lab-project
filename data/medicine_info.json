@@ -1,0 +1,147 @@
+[
+  {
+    "generic_name": "Paracetamol",
+    "brand_aliases": ["acetaminophen", "panadol", "calpol", "tylenol", "febrol"],
+    "drug_class": "Analgesic and antipyretic",
+    "general_use": "Generally used to relieve mild to moderate pain and reduce fever.",
+    "precautions": "Avoid exceeding the total daily amount stated by your doctor; use caution if you have liver disease.",
+    "source_name": "WHO Model List of Essential Medicines",
+    "source_url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists"
+  },
+  {
+    "generic_name": "Ibuprofen",
+    "brand_aliases": ["brufen", "advil", "motrin", "nurofen"],
+    "drug_class": "Nonsteroidal anti-inflammatory drug (NSAID)",
+    "general_use": "Generally used to reduce fever, pain, and inflammation.",
+    "precautions": "May cause stomach irritation; use caution if you have stomach ulcers, kidney disease, or dengue-like bleeding risk.",
+    "source_name": "WHO Model List of Essential Medicines",
+    "source_url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists"
+  },
+  {
+    "generic_name": "Amoxicillin",
+    "brand_aliases": ["amoxil", "augmentin", "moxatag"],
+    "drug_class": "Penicillin-class antibiotic",
+    "general_use": "Generally used to treat bacterial infections such as respiratory, ear, or urinary infections.",
+    "precautions": "Inform your doctor if you have a penicillin allergy; complete the prescribed course.",
+    "source_name": "WHO Model List of Essential Medicines",
+    "source_url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists"
+  },
+  {
+    "generic_name": "Azithromycin",
+    "brand_aliases": ["zithromax", "azomax", "azithro"],
+    "drug_class": "Macrolide antibiotic",
+    "general_use": "Generally used to treat bacterial infections of the respiratory tract, skin, or certain sexually transmitted infections.",
+    "precautions": "May cause mild stomach upset; inform your doctor if you have liver or heart rhythm conditions.",
+    "source_name": "WHO Model List of Essential Medicines",
+    "source_url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists"
+  },
+  {
+    "generic_name": "Doxycycline",
+    "brand_aliases": ["vibramycin", "doxy"],
+    "drug_class": "Tetracycline antibiotic",
+    "general_use": "Generally used to treat bacterial infections and certain vector-borne infections.",
+    "precautions": "Can increase sensitivity to sunlight; generally avoided in pregnancy and young children unless directed by a doctor.",
+    "source_name": "WHO Model List of Essential Medicines",
+    "source_url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists"
+  },
+  {
+    "generic_name": "Ciprofloxacin",
+    "brand_aliases": ["cipro", "cifran", "ciprobay"],
+    "drug_class": "Fluoroquinolone antibiotic",
+    "general_use": "Generally used to treat specific bacterial infections such as urinary tract or gastrointestinal infections.",
+    "precautions": "Stay well hydrated; inform your doctor if you experience tendon pain or have a history of seizures.",
+    "source_name": "WHO Model List of Essential Medicines",
+    "source_url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists"
+  },
+  {
+    "generic_name": "Oral Rehydration Salts (ORS)",
+    "brand_aliases": ["ors", "oral rehydration", "electrolyte solution", "pedialyte"],
+    "drug_class": "Oral fluid and electrolyte replacement",
+    "general_use": "Generally used to prevent and treat dehydration caused by diarrhoea, vomiting, or fever.",
+    "precautions": "Prepare with clean, safe drinking water; seek urgent care if unable to keep fluids down.",
+    "source_name": "WHO Diarrhoeal Disease Fact Sheet",
+    "source_url": "https://www.who.int/news-room/fact-sheets/detail/diarrhoeal-disease"
+  },
+  {
+    "generic_name": "Metronidazole",
+    "brand_aliases": ["flagyl", "metrogyl"],
+    "drug_class": "Nitroimidazole antimicrobial",
+    "general_use": "Generally used to treat anaerobic bacterial and certain parasitic infections.",
+    "precautions": "Avoid alcohol while taking this medicine; may cause a metallic taste or mild nausea.",
+    "source_name": "WHO Model List of Essential Medicines",
+    "source_url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists"
+  },
+  {
+    "generic_name": "Rifampicin",
+    "brand_aliases": ["rifampin", "rifadin", "rimactane"],
+    "drug_class": "Antimycobacterial (anti-TB) medicine",
+    "general_use": "Generally used as part of combination therapy for tuberculosis.",
+    "precautions": "Harmlessly turns urine, sweat, or tears orange-red; requires regular medical monitoring for liver health.",
+    "source_name": "WHO Tuberculosis Fact Sheet",
+    "source_url": "https://www.who.int/news-room/fact-sheets/detail/tuberculosis"
+  },
+  {
+    "generic_name": "Isoniazid",
+    "brand_aliases": ["inh", "nydrazid"],
+    "drug_class": "Antimycobacterial (anti-TB) medicine",
+    "general_use": "Generally used for the treatment and prevention of tuberculosis.",
+    "precautions": "Report any numbness/tingling in hands or feet or yellowing of eyes to your doctor.",
+    "source_name": "WHO Tuberculosis Fact Sheet",
+    "source_url": "https://www.who.int/news-room/fact-sheets/detail/tuberculosis"
+  },
+  {
+    "generic_name": "Pyrazinamide",
+    "brand_aliases": ["pza", "zinamide"],
+    "drug_class": "Antimycobacterial (anti-TB) medicine",
+    "general_use": "Generally used in the initial phase of combination tuberculosis treatment.",
+    "precautions": "Requires medical monitoring for liver function and joint discomfort.",
+    "source_name": "WHO Tuberculosis Fact Sheet",
+    "source_url": "https://www.who.int/news-room/fact-sheets/detail/tuberculosis"
+  },
+  {
+    "generic_name": "Ethambutol",
+    "brand_aliases": ["myambutol", "emb"],
+    "drug_class": "Antimycobacterial (anti-TB) medicine",
+    "general_use": "Generally used as part of combination therapy for tuberculosis.",
+    "precautions": "Report any changes in vision or colour perception to your doctor promptly.",
+    "source_name": "WHO Tuberculosis Fact Sheet",
+    "source_url": "https://www.who.int/news-room/fact-sheets/detail/tuberculosis"
+  },
+  {
+    "generic_name": "Cetirizine",
+    "brand_aliases": ["zyrtec", "rigix", "cetrine"],
+    "drug_class": "Second-generation antihistamine",
+    "general_use": "Generally used to relieve allergy symptoms such as sneezing, itching, and runny nose.",
+    "precautions": "May cause mild drowsiness in some people; use caution when driving.",
+    "source_name": "WHO Model List of Essential Medicines",
+    "source_url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists"
+  },
+  {
+    "generic_name": "Omeprazole",
+    "brand_aliases": ["losec", "prilosec", "risek", "omez"],
+    "drug_class": "Proton pump inhibitor (PPI)",
+    "general_use": "Generally used to reduce stomach acid in conditions such as acid reflux or stomach ulcers.",
+    "precautions": "Long-term use should be reviewed periodically by a doctor.",
+    "source_name": "WHO Model List of Essential Medicines",
+    "source_url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists"
+  },
+  {
+    "generic_name": "Vitamin C / B-Complex",
+    "brand_aliases": ["vitamin c", "ascorbic acid", "b-complex", "vitamin b", "becosules", "surbex"],
+    "drug_class": "Water-soluble vitamins",
+    "general_use": "Generally used to support nutrition and address vitamin deficiencies.",
+    "precautions": "A balanced diet is important; avoid taking high-dose supplements without medical advice.",
+    "source_name": "WHO Model List of Essential Medicines",
+    "source_url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists"
+  },
+  {
+    "generic_name": "Iron / Folic Acid",
+    "brand_aliases": ["ferrous sulfate", "iron", "folic acid", "fefol", "iberet"],
+    "drug_class": "Haematinic (mineral and vitamin supplement)",
+    "general_use": "Generally used to prevent and treat iron-deficiency anaemia and support maternal health.",
+    "precautions": "May cause dark stools or mild stomach upset; keep out of reach of children.",
+    "source_name": "WHO Model List of Essential Medicines",
+    "source_url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists"
+  }
+]
+
