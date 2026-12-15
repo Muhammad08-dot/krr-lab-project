@@ -1,3 +1,4 @@
+import html
 from pathlib import Path
 from docx import Document
 from pptx import Presentation
@@ -88,16 +89,18 @@ def export_pdf(draft: ReportDraft, output_path: Path) -> Path:
     styles = getSampleStyleSheet()
     story = []
 
-    story.append(Paragraph(draft.title, styles["Title"]))
+    story.append(Paragraph(html.escape(draft.title), styles["Title"]))
     story.append(Spacer(1, 12))
-    story.append(Paragraph(f"<b>{draft.disclaimer}</b>", styles["Normal"]))
+    story.append(Paragraph(f"<b>{html.escape(draft.disclaimer)}</b>", styles["Normal"]))
     story.append(Spacer(1, 12))
 
     for sec in draft.sections:
-        story.append(Paragraph(sec.heading, styles["Heading2"]))
-        story.append(Paragraph(sec.body.replace("\n", "<br/>"), styles["Normal"]))
+        story.append(Paragraph(html.escape(sec.heading), styles["Heading2"]))
+        safe_body = html.escape(sec.body).replace("\n", "<br/>")
+        story.append(Paragraph(safe_body, styles["Normal"]))
         if sec.citations:
-            story.append(Paragraph("<i>Sources: " + "; ".join(sec.citations) + "</i>", styles["Normal"]))
+            safe_cites = html.escape("; ".join(sec.citations))
+            story.append(Paragraph(f"<i>Sources: {safe_cites}</i>", styles["Normal"]))
         story.append(Spacer(1, 10))
 
     if draft.reasoning_trace:
@@ -105,7 +108,7 @@ def export_pdf(draft: ReportDraft, output_path: Path) -> Path:
         for r in draft.reasoning_trace:
             story.append(
                 Paragraph(
-                    f"• <b>[{r.rule_id}]</b> {r.condition} &rarr; {r.conclusion}",
+                    f"• <b>[{html.escape(r.rule_id)}]</b> {html.escape(r.condition)} &rarr; {html.escape(r.conclusion)}",
                     styles["Normal"],
                 )
             )
@@ -114,7 +117,7 @@ def export_pdf(draft: ReportDraft, output_path: Path) -> Path:
     if draft.references:
         story.append(Paragraph("WHO References", styles["Heading2"]))
         for ref in draft.references:
-            story.append(Paragraph(f"• {ref}", styles["Normal"]))
+            story.append(Paragraph(f"• {html.escape(ref)}", styles["Normal"]))
 
     doc.build(story)
     return output_path
